@@ -128,6 +128,11 @@ export default function MentorEvaluations() {
     try {
       // ตรวจสอบว่ามีการกรอกข้อมูลที่จำเป็นหรือไม่
       if (!formValidated) {
+        toast({
+          title: "กรอกข้อมูลไม่ครบ",
+          description: "กรุณากรอกข้อมูลในช่องที่มีกรอบสีแดงให้ครบก่อนบันทึก",
+          variant: "destructive",
+        });
         setLoading(false);
         return;
       }

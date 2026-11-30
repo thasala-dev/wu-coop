@@ -214,13 +214,11 @@ export default function Page(props: any) {
       "suggestion",
     ];
 
-    // Check required fields (exclude checkbox fields and score fields)
+    // ฟอร์มนี้แสดงแค่ช่องข้อเสนอแนะ (ไม่บังคับ) — state ที่เหลือคัดลอกมาจากฟอร์ม SCI
+    // และไม่มีช่องกรอกบนหน้าจอ จึงบังคับเฉพาะฟิลด์ที่อยู่ใน requiredKeys เท่านั้น
+    const requiredKeys: string[] = [];
     const hasEmptyField = Object.keys(data).some((key) => {
-      if (
-        !keyList.includes(key) &&
-        !key.includes("_select") &&
-        !key.includes("_score")
-      ) {
+      if (requiredKeys.includes(key) && !keyList.includes(key)) {
         const value = data[key as keyof typeof data];
         if (!value) {
           console.log(`Field ${key} is empty`);

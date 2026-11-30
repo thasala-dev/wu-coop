@@ -204,6 +204,11 @@ export default function Page(props: any) {
 
   const handleCheckValid = () => {
     const keyList = [
+      // ฟิลด์ที่ไม่มีช่องกรอกในฟอร์มนี้ (คัดลอกมาจาก p2_2) — ห้าม validate ไม่งั้นบันทึกไม่ได้
+      "percentageProduction",
+      "percentageOther",
+      "total_score",
+      "p5_activity",
       "otherDepartment",
       "p1_note",
       "p2_note",
@@ -397,19 +402,19 @@ export default function Page(props: any) {
                   วัตถุประสงค์เชิงพฤติกรรมที่มีการฝึกปฏิบัติ
                 </th>
                 <th
-                  className="=p-2 border text-center text-sm"
+                  className="p-2 border text-center text-sm"
                   style={{ width: "15%" }}
                 >
                   กิจกรรม
                 </th>
                 <th
-                  className="=p-2 border text-center text-sm"
+                  className="p-2 border text-center text-sm"
                   style={{ width: "15%" }}
                 >
                   ปริมาณงาน
                 </th>
                 <th
-                  className="=p-2 border text-center text-sm"
+                  className="p-2 border text-center text-sm"
                   style={{ width: "15%" }}
                 >
                   ระดับของการบรรลุวัตถุประสงค์
@@ -440,21 +445,20 @@ export default function Page(props: any) {
                     rows={true}
                     isRequired={true}
                   />
-                  ระบุ
-                  <input
-                    type="number"
-                    value={data.p1_quantity_other || ""}
-                    onChange={(e) =>
-                      setDataValue("p1_quantity_other", e.target.value)
-                    }
-                    className={
-                      "p-1 border rounded-md text-sm w-full text-center " +
-                      (isSubmit &&
-                        !data.p1_quantity_other &&
-                        " border-2 border-red-600")
-                    }
-                  />
-                  ครั้ง
+                  <div className="mt-2 flex items-center gap-2 whitespace-nowrap">
+                    <span>ระบุ</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={data.p1_quantity_other || ""}
+                      onChange={(e) => setDataValue("p1_quantity_other", e.target.value)}
+                      className={
+                        "w-16 p-1 border rounded-md text-sm text-center" +
+                        (isSubmit && !data.p1_quantity_other ? " border-2 border-red-600" : "")
+                      }
+                    />
+                    <span>ครั้ง</span>
+                  </div>
                 </td>
                 <td className="p-2 border align-top text-sm">
                   <ScoreForm
@@ -488,21 +492,20 @@ export default function Page(props: any) {
                     rows={true}
                     isRequired={true}
                   />
-                  ระบุ
-                  <input
-                    type="number"
-                    value={data.p2_1_quantity_other || ""}
-                    onChange={(e) =>
-                      setDataValue("p2_1_quantity_other", e.target.value)
-                    }
-                    className={
-                      "p-1 border rounded-md text-sm w-full text-center " +
-                      (isSubmit &&
-                        !data.p2_1_quantity_other &&
-                        " border-2 border-red-600")
-                    }
-                  />
-                  ครั้ง
+                  <div className="mt-2 flex items-center gap-2 whitespace-nowrap">
+                    <span>ระบุ</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={data.p2_1_quantity_other || ""}
+                      onChange={(e) => setDataValue("p2_1_quantity_other", e.target.value)}
+                      className={
+                        "w-16 p-1 border rounded-md text-sm text-center" +
+                        (isSubmit && !data.p2_1_quantity_other ? " border-2 border-red-600" : "")
+                      }
+                    />
+                    <span>ครั้ง</span>
+                  </div>
                 </td>
                 <td className="p-2 border align-top text-sm">
                   <ScoreForm
@@ -525,21 +528,20 @@ export default function Page(props: any) {
                     rows={true}
                     isRequired={true}
                   />
-                  ระบุ
-                  <input
-                    type="number"
-                    value={data.p2_2_quantity_other || ""}
-                    onChange={(e) =>
-                      setDataValue("p2_2_quantity_other", e.target.value)
-                    }
-                    className={
-                      "p-1 border rounded-md text-sm w-full text-center " +
-                      (isSubmit &&
-                        !data.p2_2_quantity_other &&
-                        " border-2 border-red-600")
-                    }
-                  />
-                  ครั้ง
+                  <div className="mt-2 flex items-center gap-2 whitespace-nowrap">
+                    <span>ระบุ</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={data.p2_2_quantity_other || ""}
+                      onChange={(e) => setDataValue("p2_2_quantity_other", e.target.value)}
+                      className={
+                        "w-16 p-1 border rounded-md text-sm text-center" +
+                        (isSubmit && !data.p2_2_quantity_other ? " border-2 border-red-600" : "")
+                      }
+                    />
+                    <span>ครั้ง</span>
+                  </div>
                 </td>
                 <td className="p-2 border align-top text-sm"></td>
               </tr>
@@ -553,21 +555,20 @@ export default function Page(props: any) {
                     rows={true}
                     isRequired={true}
                   />
-                  ระบุ
-                  <input
-                    type="number"
-                    value={data.p2_3_quantity_other || ""}
-                    onChange={(e) =>
-                      setDataValue("p2_3_quantity_other", e.target.value)
-                    }
-                    className={
-                      "p-1 border rounded-md text-sm w-full text-center " +
-                      (isSubmit &&
-                        !data.p2_3_quantity_other &&
-                        " border-2 border-red-600")
-                    }
-                  />
-                  ครั้ง
+                  <div className="mt-2 flex items-center gap-2 whitespace-nowrap">
+                    <span>ระบุ</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={data.p2_3_quantity_other || ""}
+                      onChange={(e) => setDataValue("p2_3_quantity_other", e.target.value)}
+                      className={
+                        "w-16 p-1 border rounded-md text-sm text-center" +
+                        (isSubmit && !data.p2_3_quantity_other ? " border-2 border-red-600" : "")
+                      }
+                    />
+                    <span>ครั้ง</span>
+                  </div>
                 </td>
                 <td className="p-2 border align-top text-sm"></td>
               </tr>
@@ -592,21 +593,20 @@ export default function Page(props: any) {
                     rows={true}
                     isRequired={true}
                   />
-                  ระบุ
-                  <input
-                    type="number"
-                    value={data.p3_quantity_other || ""}
-                    onChange={(e) =>
-                      setDataValue("p3_quantity_other", e.target.value)
-                    }
-                    className={
-                      "p-1 border rounded-md text-sm w-full text-center " +
-                      (isSubmit &&
-                        !data.p3_quantity_other &&
-                        " border-2 border-red-600")
-                    }
-                  />
-                  ครั้ง
+                  <div className="mt-2 flex items-center gap-2 whitespace-nowrap">
+                    <span>ระบุ</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={data.p3_quantity_other || ""}
+                      onChange={(e) => setDataValue("p3_quantity_other", e.target.value)}
+                      className={
+                        "w-16 p-1 border rounded-md text-sm text-center" +
+                        (isSubmit && !data.p3_quantity_other ? " border-2 border-red-600" : "")
+                      }
+                    />
+                    <span>ครั้ง</span>
+                  </div>
                 </td>
                 <td className="p-2 border align-top text-sm">
                   <ScoreForm
@@ -640,21 +640,20 @@ export default function Page(props: any) {
                     rows={true}
                     isRequired={true}
                   />
-                  ระบุ
-                  <input
-                    type="number"
-                    value={data.p4_quantity_other || ""}
-                    onChange={(e) =>
-                      setDataValue("p4_quantity_other", e.target.value)
-                    }
-                    className={
-                      "p-1 border rounded-md text-sm w-full text-center " +
-                      (isSubmit &&
-                        !data.p4_quantity_other &&
-                        " border-2 border-red-600")
-                    }
-                  />
-                  ครั้ง
+                  <div className="mt-2 flex items-center gap-2 whitespace-nowrap">
+                    <span>ระบุ</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={data.p4_quantity_other || ""}
+                      onChange={(e) => setDataValue("p4_quantity_other", e.target.value)}
+                      className={
+                        "w-16 p-1 border rounded-md text-sm text-center" +
+                        (isSubmit && !data.p4_quantity_other ? " border-2 border-red-600" : "")
+                      }
+                    />
+                    <span>ครั้ง</span>
+                  </div>
                 </td>
                 <td className="p-2 border align-top text-sm">
                   <ScoreForm
@@ -705,21 +704,20 @@ export default function Page(props: any) {
                     rows={true}
                     isRequired={true}
                   />
-                  ระบุ
-                  <input
-                    type="number"
-                    value={data.p5_quantity_other || ""}
-                    onChange={(e) =>
-                      setDataValue("p5_quantity_other", e.target.value)
-                    }
-                    className={
-                      "p-1 border rounded-md text-sm w-full text-center " +
-                      (isSubmit &&
-                        !data.p5_quantity_other &&
-                        " border-2 border-red-600")
-                    }
-                  />
-                  ครั้ง
+                  <div className="mt-2 flex items-center gap-2 whitespace-nowrap">
+                    <span>ระบุ</span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={data.p5_quantity_other || ""}
+                      onChange={(e) => setDataValue("p5_quantity_other", e.target.value)}
+                      className={
+                        "w-16 p-1 border rounded-md text-sm text-center" +
+                        (isSubmit && !data.p5_quantity_other ? " border-2 border-red-600" : "")
+                      }
+                    />
+                    <span>ครั้ง</span>
+                  </div>
                 </td>
                 <td className="p-2 border align-top text-sm">
                   <ScoreForm

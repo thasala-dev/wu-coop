@@ -196,6 +196,9 @@ export default function Page(props: any) {
 
   const handleCheckValid = () => {
     const keyList = [
+      // ไม่มีช่องกรอกในฟอร์มนี้ — ห้าม validate ไม่งั้นบันทึกไม่ได้
+      "percentageProduction",
+      "percentageOther",
       "otherDepartment",
       "suggestion",
       "g1_1_note",

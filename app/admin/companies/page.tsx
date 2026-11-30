@@ -57,6 +57,7 @@ export default function CompaniesPage() {
   const [data, setData] = useState<any>([]);
   const [filterData, setFilterData] = useState<any>([]);
   const [role, setRole] = useState("all");
+  const [keyword, setKeyword] = useState("");
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingCompany, setDeletingCompany] = useState<any>(null);
   const { toast } = useToast();
@@ -66,16 +67,22 @@ export default function CompaniesPage() {
   }, []);
 
   useEffect(() => {
-    if (role === "all") {
-      setFilterData(data);
-    } else if (role === "active") {
-      setFilterData(data.filter((item: any) => item.status_id === 1));
-    } else if (role === "inactive") {
-      setFilterData(data.filter((item: any) => item.status_id === 2));
-    } else if (role === "pending") {
-      setFilterData(data.filter((item: any) => item.status_id === 0));
-    }
-  }, [data, role]);
+    const statusMap: Record<string, number> = {
+      active: 1,
+      inactive: 2,
+      pending: 0,
+    };
+    const q = keyword.trim().toLowerCase();
+    setFilterData(
+      data.filter((item: any) => {
+        if (role !== "all" && item.status_id !== statusMap[role]) return false;
+        if (!q) return true;
+        return [item.name, item.contact_name, item.location]
+          .filter(Boolean)
+          .some((v: any) => String(v).toLowerCase().includes(q));
+      }),
+    );
+  }, [data, role, keyword]);
 
   async function fetchData() {
     const response = await fetch("/api/company", {
@@ -193,7 +200,12 @@ export default function CompaniesPage() {
                 <div className="flex flex-col sm:flex-row gap-4 mb-4">
                   <div className="relative flex-grow">
                     <SearchIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500" />
-                    <Input placeholder="ค้นหาแหล่งฝึกงาน.." className="pl-8" />
+                    <Input
+                      placeholder="ค้นหาแหล่งฝึกงาน.."
+                      className="pl-8"
+                      value={keyword}
+                      onChange={(e) => setKeyword(e.target.value)}
+                    />
                   </div>
                 </div>
                 <div className="overflow-x-auto mb-1">
