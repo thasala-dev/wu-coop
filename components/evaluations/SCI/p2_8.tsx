@@ -137,7 +137,7 @@ export default function Page(props: any) {
     console.log("handleCheckValid():", data);
 
     setFormValidated(handleCheckValid());
-  }, [isSubmit, isClick]);
+  }, [isSubmit, isClick, data]);
 
   const itemScore = (key: string) => {
     const values = data as Record<string, any>;

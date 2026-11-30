@@ -302,7 +302,7 @@ export default function Page(props: any) {
 
   useEffect(() => {
     setFormValidated(handleCheckValid());
-  }, [isSubmit, isClick]);
+  }, [isSubmit, isClick, data]);
 
   const setDataValue = (key: string, value: string) => {
     setData((prev: any) => ({

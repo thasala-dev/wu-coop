@@ -191,7 +191,7 @@ export default function Page(props: any) {
     console.log("handleCheckValid():", handleCheckValid());
 
     setFormValidated(handleCheckValid());
-  }, [isSubmit, isClick]);
+  }, [isSubmit, isClick, data]);
 
   useEffect(() => {
     // Calculate average scores when component mounts

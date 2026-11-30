@@ -120,7 +120,7 @@ export default function Page(props: any) {
     console.log("handleCheckValid():", handleCheckValid());
 
     setFormValidated(handleCheckValid());
-  }, [isSubmit, isClick]);
+  }, [isSubmit, isClick, data]);
 
   const setDataValue = (key: string, value: string) => {
     setData((prev) => ({
