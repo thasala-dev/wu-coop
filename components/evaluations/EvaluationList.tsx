@@ -24,6 +24,7 @@ import CARE_p4 from "@/components/evaluations/CARE/p4";
 import CARE_p5 from "@/components/evaluations/CARE/p5";
 import CARE_p6 from "@/components/evaluations/CARE/p6";
 import CARE_p7 from "@/components/evaluations/CARE/p7";
+import CARE_p7_v2 from "@/components/evaluations/CARE/p7_v2";
 import CARE_p8 from "@/components/evaluations/CARE/p8";
 import CARE_p9 from "@/components/evaluations/CARE/p9";
 import CARE_p10 from "@/components/evaluations/CARE/p10";
@@ -119,6 +120,8 @@ export default function EvaluationList(props: any) {
     return <CARE_p6 {...props} />;
   } else if (subtype === "14") {
     return <CARE_p7 {...props} />;
+  } else if (subtype === "87") {
+    return <CARE_p7_v2 {...props} />;
   } else if (subtype === "11") {
     return <CARE_p9 {...props} />;
   } else if (subtype === "12") {
