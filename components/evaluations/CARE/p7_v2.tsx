@@ -905,15 +905,15 @@ export default function Page(props: any) {
                       }
                     });
 
-                    // สูตรตามแบบ: ปรับให้เป็นคะแนนเต็ม 5 คะแนน = (คะแนน ÷ 200) × 40
-                    const finalScore = (totalScore / 200) * 40;
+                    // สูตรตามแบบ: ปรับให้เป็นคะแนนเต็ม 5 คะแนน = (คะแนน ÷ 200) × 5
+                    const finalScore = (totalScore / 200) * 5;
                     const displayScore = hasNA ? "N/A" : toThaiNumber(parseFloat(finalScore.toFixed(2)));
 
                     return (
                       <>
                         ปรับให้เป็นคะแนนเต็ม 5 คะแนน =
                         <span className="font-mono">
-                          ({totalScore > 0 ? toThaiNumber(totalScore) : "__"} &divide; 200) &times; 40
+                          ({totalScore > 0 ? toThaiNumber(totalScore) : "__"} &divide; 200) &times; 5
                         </span>
                         &nbsp;= <span data-summary-score data-summary-score-unit="/ 5" className="font-bold">{totalScore > 0 ? displayScore : "______"}</span> คะแนน
                       </>
