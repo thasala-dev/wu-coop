@@ -1,6 +1,7 @@
 import Empty from "@/components/evaluations/empty";
 // CARE Components
 import CARE_p1 from "@/components/evaluations/CARE/p1";
+import CARE_p1_v2 from "@/components/evaluations/CARE/p1_v2";
 import CARE_p2_1_HCT from "@/components/evaluations/CARE/p2_1_HCT";
 import CARE_p2_2_PT from "@/components/evaluations/CARE/p2_2_PT";
 import CARE_p3_1_Discuss from "@/components/evaluations/CARE/p3_1_Discuss";
@@ -75,6 +76,8 @@ export default function EvaluationList(props: any) {
   console.log("Rendering CARE_p1 for subtype:", subtype);
   if (subtype === "1" || subtype === "2") {
     return <CARE_p1 {...props} />;
+  } else if (subtype === "85") {
+    return <CARE_p1_v2 {...props} />;
   } else if (subtype === "3") {
     return <CARE_p2_1_HCT {...props} />;
   } else if (subtype === "4") {
