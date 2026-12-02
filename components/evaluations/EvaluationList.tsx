@@ -76,7 +76,7 @@ export default function EvaluationList(props: any) {
   console.log("Rendering CARE_p1 for subtype:", subtype);
   if (subtype === "1" || subtype === "2") {
     return <CARE_p1 {...props} />;
-  } else if (subtype === "85") {
+  } else if (subtype === "85" || subtype === "86") {
     return <CARE_p1_v2 {...props} />;
   } else if (subtype === "3") {
     return <CARE_p2_1_HCT {...props} />;
